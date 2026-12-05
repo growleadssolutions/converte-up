@@ -10,6 +10,7 @@ import {
   getBlogCategoryBySlug,
   getBlogCategoryPath,
   getBlogPostPath,
+  isBlogPostVisible,
 } from "../../../lib/blog";
 
 export function getStaticPaths() {
@@ -20,7 +21,7 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const posts = (await getCollection("blog", ({ data }) => data.draft !== true && data.category === category.name)).sort(
+const posts = (await getCollection("blog", (post) => isBlogPostVisible(post) && post.data.category === category.name)).sort(
   (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
 );
 
@@ -96,6 +97,7 @@ const breadcrumbSchema = {
                     </a>
                   )}
                   <div class="blog-card__body">
+                    {post.data.draft && <p class="eyebrow">Rascunho · prévia local</p>}
                     <p class="blog-card__meta">
                       <span>{post.data.category}</span>
                       <time datetime={post.data.publishDate.toISOString()}>{formatBlogDate(post.data.publishDate)}</time>

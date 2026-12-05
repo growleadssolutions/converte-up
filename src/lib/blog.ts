@@ -2,6 +2,11 @@ export const BLOG_CATEGORY_NAMES = ["SEO", "Criação de Sites", "Google Ads", "
 
 export type BlogCategoryName = (typeof BLOG_CATEGORY_NAMES)[number];
 
+// Rascunhos podem ser revisados no servidor de desenvolvimento, nunca no build.
+export function isBlogPostVisible(post: { data: { draft?: boolean } }) {
+  return post.data.draft !== true || import.meta.env.DEV;
+}
+
 export const BLOG_CATEGORY_SLUGS = {
   SEO: "seo",
   "Criação de Sites": "criacao-de-sites",

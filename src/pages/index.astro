@@ -7,7 +7,7 @@ import HomeHero from "../components/HomeHero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import SeoHead from "../components/SeoHead.astro";
-import { CONTACT_EMAIL, WHATSAPP_HREF, organizationSchema } from "../config/site.js";
+import { WHATSAPP_HREF, organizationSchema } from "../config/site.js";
 
 const services = [
   {
@@ -34,37 +34,9 @@ const services = [
   {
     number: "04",
     title: "Sistemas",
-    text: "Ferramentas para organizar atendimento, processos e dados.",
+    text: "Organize os pedidos de orçamento que chegam pelo WhatsApp e acompanhe cada atendimento.",
     items: ["Automações", "Painel interno"],
     href: "/criacao-de-sistemas/",
-  },
-];
-
-const engineNotes = [
-  {
-    id: "seo",
-    label: "SEO",
-    text: "Constrói presença orgânica para capturar clientes que já procuram por serviço, cidade, bairro e solução.",
-  },
-  {
-    id: "ads",
-    label: "Google Ads",
-    text: "Compra demanda com rota clara: termo buscado, anúncio, página certa e contato mensurável.",
-  },
-  {
-    id: "pagina",
-    label: "Página estratégica",
-    text: "Organiza promessa, prova, serviços e objeções para o visitante entender rapidamente por que chamar.",
-  },
-  {
-    id: "copy",
-    label: "Copy + Conversão",
-    text: "Transforma atenção em decisão com mensagem comercial, hierarquia visual e chamadas para ação.",
-  },
-  {
-    id: "contato",
-    label: "WhatsApp / Ligação",
-    text: "Remove atrito no último passo para o lead virar conversa, orçamento, agenda ou visita.",
   },
 ];
 
@@ -73,7 +45,7 @@ const acquisitionTimeline = [
     step: "01",
     icon: "diagnosis",
     title: "Diagnóstico",
-    text: "Entendemos seu negócio, mercado, concorrentes e oportunidades.",
+    text: "Começamos com uma análise inicial de como sua empresa aparece no Google e do que vale melhorar primeiro.",
   },
   {
     step: "02",
@@ -84,37 +56,14 @@ const acquisitionTimeline = [
   {
     step: "03",
     icon: "acquisition",
-    title: "Aquisição",
-    text: "Implementamos SEO, Google Ads e Google Business para atrair pessoas com intenção de compra.",
+    title: "Divulgação",
+    text: "Trabalhamos SEO local ou Google Ads conforme o serviço contratado, para aproximar suas páginas de quem procura seus serviços.",
   },
   {
     step: "04",
     icon: "evolution",
     title: "Evolução",
-    text: "Produzimos conteúdo, acompanhamos métricas e melhoramos continuamente os resultados.",
-  },
-];
-
-const strategyComparison = [
-  {
-    before: "Site bonito, mas sem visitas",
-    after: "Site preparado para ser encontrado",
-  },
-  {
-    before: "Empresa depende apenas de indicação",
-    after: "Novos clientes chegando pela busca",
-  },
-  {
-    before: "Google Ads sem conversão",
-    after: "Campanhas direcionando para páginas otimizadas",
-  },
-  {
-    before: "Cliente entra e vai embora",
-    after: "Cliente entende o valor e entra em contato",
-  },
-  {
-    before: "Sem métricas",
-    after: "Decisões baseadas em dado",
+    text: "No acompanhamento mensal, revisamos os dados disponíveis e priorizamos melhorias conforme o escopo contratado.",
   },
 ];
 
@@ -137,9 +86,9 @@ const faqs = [
   },
 ];
 
-const pageTitle = "ConverteUp | Aquisição previsível para empresas locais";
+const pageTitle = "Sites, SEO local e Google Ads para empresas | ConverteUp";
 const pageDescription =
-  "ConverteUp constrói canais previsíveis de aquisição com SEO, Google Ads, criação de sites e sistemas para pequenas e médias empresas.";
+  "Sites, SEO local e Google Ads para empresas locais. Solicite uma análise inicial da sua presença no Google e saiba o que melhorar primeiro.";
 ---
 
 <!doctype html>
@@ -167,13 +116,49 @@ const pageDescription =
     <main id="conteudo">
       <HomeHero />
 
+      <section class="section case-study" id="confianca" aria-labelledby="case-title">
+        <div class="case-study__intro">
+          <p class="eyebrow">Case Reecell</p>
+          <h2 id="case-title">Reecell: assistência técnica em Bombinhas.</h2>
+        </div>
+
+        <div class="case-story">
+          <article class="case-frame case-frame--old">
+            <div class="case-browser">
+              <img class="case-screenshot" src="/images/cases/reecell-site-antigo.png"
+                alt="Site antigo da ReeCell, com vitrine de produtos e acessórios." width="1400" height="876" loading="lazy" decoding="async" />
+            </div>
+            <p><strong>Situação.</strong> A assistência técnica em Bombinhas tinha um site que funcionava como vitrine, dependia de indicações e tinha pouca presença nas buscas locais.</p>
+          </article>
+
+          <div class="case-flow" aria-label="Linha de transformação do projeto">
+            <span>Site</span>
+            <span>SEO</span>
+            <span>Google Business</span>
+            <span>Ads</span>
+          </div>
+
+          <article class="case-frame case-frame--new">
+            <div class="case-browser">
+              <img class="case-screenshot" src="/images/cases/reecell-site-novo.png"
+                alt="Site novo da ReeCell, com destaque para assistência técnica de celulares em Bombinhas." width="1867" height="940" loading="lazy" decoding="async" />
+            </div>
+            <p><strong>Trabalho realizado.</strong> Reestruturamos o site, criamos páginas por serviço, melhoramos o Google Business, publicamos conteúdo e conectamos o trabalho orgânico às campanhas.</p>
+          </article>
+
+          <p class="case-disclaimer"><strong>Resultado observado.</strong> O site passou a receber mais de 100 visitantes por mês e ganhou posições para pesquisas locais importantes.</p>
+
+          <a class="case-study__link" href={WHATSAPP_HREF}>Conversar sobre um projeto parecido</a>
+        </div>
+      </section>
+
       <section class="acquisition-intro" aria-labelledby="acquisition-title">
         <div class="acquisition-intro__header">
           <p class="eyebrow">NOSSO MÉTODO</p>
-          <h2 id="acquisition-title">Transformamos presença digital em novos clientes.</h2>
+          <h2 id="acquisition-title">Da procura no Google ao pedido de orçamento.</h2>
           <p>
-            O cliente não precisa entender SEO, Google Ads ou tecnologia. Ele precisa enxergar um
-            caminho claro para conquistar novos clientes. É exatamente isso que construímos.
+            O cliente procura no Google, encontra a página do serviço e chama para pedir orçamento.
+            Nosso trabalho é preparar esse caminho e identificar onde ele precisa melhorar.
           </p>
         </div>
         <ol class="acquisition-timeline" aria-label="Como funciona a aquisição">
@@ -230,106 +215,12 @@ const pageDescription =
         </ol>
       </section>
 
-      <section class="section strategy-shift" id="problema" aria-labelledby="problem-title">
-        <div class="strategy-shift__header">
-          <p class="eyebrow">ANTES × DEPOIS</p>
-          <h2 id="problem-title">O que muda quando existe uma estratégia.</h2>
-        </div>
-        <div class="comparison-board" aria-label="Comparativo antes e depois da estratégia">
-          <div class="comparison-board__head" aria-hidden="true">
-            <span>Antes</span>
-            <span>Depois</span>
-          </div>
-          <ul>
-            {
-              strategyComparison.map((item) => (
-                <li>
-                  <p class="comparison-item comparison-item--before">
-                    <span aria-hidden="true">×</span>
-                    {item.before}
-                  </p>
-                  <p class="comparison-item comparison-item--after">
-                    <span aria-hidden="true">✓</span>
-                    {item.after}
-                  </p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </section>
-
-      <section class="section solution" id="solucao" aria-labelledby="solution-title">
-        <div class="solution-copy">
-          <p class="eyebrow">Solução</p>
-          <h2 id="solution-title">O Motor da Aquisição transforma busca em cliente.</h2>
-          <p>
-            A ConverteUp não trata site, tráfego e atendimento como peças soltas. O trabalho é
-            montar um sistema em que cada canal empurra o próximo passo comercial.
-          </p>
-        </div>
-
-        <div class="acquisition-engine" aria-label="Diagrama do motor da aquisição">
-          <div class="engine-map">
-            <button class="engine-node engine-node--google" type="button">
-              <span>Google</span>
-            </button>
-            <button class="engine-node engine-node--seo engine-node--interactive" type="button">
-              <span>SEO</span>
-            </button>
-            <button class="engine-node engine-node--ads engine-node--interactive" type="button">
-              <span>Google Ads</span>
-            </button>
-            <button class="engine-node engine-node--pagina engine-node--interactive" type="button">
-              <span>Página Estratégica</span>
-            </button>
-            <button class="engine-node engine-node--copy engine-node--interactive" type="button">
-              <span>Copy + Conversão</span>
-            </button>
-            <button class="engine-node engine-node--contato engine-node--interactive" type="button">
-              <span>WhatsApp / Ligação</span>
-            </button>
-            <button class="engine-node engine-node--sistema" type="button">
-              <span>Sistema</span>
-            </button>
-            <button class="engine-node engine-node--cliente" type="button">
-              <span>Cliente</span>
-            </button>
-
-            <span class="engine-line engine-line--google"></span>
-            <span class="engine-line engine-line--seo"></span>
-            <span class="engine-line engine-line--ads"></span>
-            <span class="engine-line engine-line--merge-left"></span>
-            <span class="engine-line engine-line--merge-right"></span>
-            <span class="engine-line engine-line--flow engine-line--to-copy"></span>
-            <span class="engine-line engine-line--flow engine-line--to-contact"></span>
-            <span class="engine-line engine-line--flow engine-line--to-system"></span>
-            <span class="engine-line engine-line--flow engine-line--to-client"></span>
-
-            <div class="engine-notes" aria-live="polite">
-              <p class="engine-note engine-note--default">
-                Passe o mouse ou navegue pelos pontos para ver como cada parte do motor trabalha.
-              </p>
-              {
-                engineNotes.map((item) => (
-                  <p class={`engine-note engine-note--${item.id}`}>
-                    <strong>{item.label}</strong>
-                    {item.text}
-                  </p>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section services-section" id="servicos" aria-labelledby="services-title">
         <div class="services-intro">
           <h2 id="services-title">Nossos serviços</h2>
           <p>
-            Cada empresa está em um momento diferente de crescimento. Algumas precisam aparecer no Google, outras transformar visitantes em contatos 
-            ou organizar processos internos. Nossos serviços podem ser contratados separadamente, mas foram desenvolvidos para trabalhar em conjunto,
-           formando um sistema completo de aquisição de clientes.
+            Você pode contratar cada serviço separadamente. No diagnóstico inicial, avaliamos se a prioridade
+            é melhorar o site, trabalhar as buscas locais, anunciar ou organizar os pedidos recebidos.
           </p>
         </div>
         <div class="services-grid">
@@ -338,98 +229,27 @@ const pageDescription =
       </section>
       <PricingSection compact />
 
-      <section class="section case-study" id="confianca" aria-labelledby="case-title">
-        <div class="case-study__intro">
-          <p class="eyebrow">Case Reecell</p>
-          <h2 id="case-title">Uma loja boa, mas difícil de encontrar.</h2>
-        </div>
-
-        <div class="case-story">
-          <article class="case-frame case-frame--old">
-            <div class="case-browser">
-              <img class="case-screenshot" src="/images/cases/reecell-site-antigo.png"
-                alt="Site antigo da ReeCell, com vitrine de produtos e acessórios." width="1400" height="876" loading="lazy" decoding="async" />
-            </div>
-            <p>O site existia, mas funcionava como vitrine. A Reecell dependia de indicações e recorrência enquanto perdia espaço nas buscas locais.</p>
-          </article>
-
-          <div class="case-flow" aria-label="Linha de transformação do projeto">
-            <span>Site</span>
-            <span>SEO</span>
-            <span>Google Business</span>
-            <span>Ads</span>
-          </div>
-
-          <article class="case-frame case-frame--new">
-            <div class="case-browser">
-              <img class="case-screenshot" src="/images/cases/reecell-site-novo.png"
-                alt="Site novo da ReeCell, com destaque para assistência técnica de celulares em Bombinhas." width="1867" height="940" loading="lazy" decoding="async" />
-            </div>
-            <p>O site deixou de ser vitrine e virou canal de aquisição: páginas por serviço, SEO local, Google Business Profile, blog e campanhas conectadas.</p>
-          </article>
-
-          <div class="case-results" aria-label="Resultados do projeto Reecell">
-            <div>
-              <strong>+90</strong>
-              <span>PageSpeed</span>
-            </div>
-            <div>
-              <strong>Mais</strong>
-              <span>visibilidade local</span>
-            </div>
-            <div>
-              <strong>≈ R$ 40 mil</strong>
-              <span>diferença observada em um mês</span>
-            </div>
-          </div>
-
-          <p class="case-disclaimer">
-            O impacto financeiro foi influenciado pelo conjunto das estratégias implementadas e também por fatores externos do negócio.
-          </p>
-
-          <a class="case-study__link" href={WHATSAPP_HREF}>Ver o projeto completo</a>
-        </div>
-      </section>
-
       <section class="contact" id="contato" aria-labelledby="contact-title">
         <div class="contact__copy">
           <p class="eyebrow">Contato</p>
-          <h2 id="contact-title">Vamos descobrir onde estão seus próximos clientes.</h2>
+          <h2 id="contact-title">Saiba o que melhorar primeiro para receber pedidos de orçamento.</h2>
           <p>
-            Receba uma análise inicial da sua presença digital e descubra quais canais têm maior
-            potencial para gerar contatos, orçamentos e vendas.
+            Conte pelo WhatsApp o que sua empresa faz, onde atende e qual é o seu site, se tiver.
+            Você recebe uma análise inicial de como aparece no Google e dos próximos passos recomendados.
           </p>
         </div>
 
         <ul class="contact__benefits" aria-label="Benefícios do diagnóstico inicial">
-          <li>Análise de posicionamento</li>
-          <li>Oportunidades de crescimento</li>
-          <li>Pontos que dificultam conversões</li>
+          <li>Como sua empresa aparece no Google</li>
+          <li>Páginas e serviços que precisam de atenção</li>
+          <li>Dificuldades para pedir orçamento</li>
           <li>Próximos passos recomendados</li>
         </ul>
 
-        <form
-          class="contact__form"
-          name="diagnostico"
-          method="get"
-          action={`mailto:${CONTACT_EMAIL}`}
-          data-conversion="contact-form"
-        >
-          <label>
-            Nome
-            <input name="nome" autocomplete="name" placeholder="Seu nome" required />
-          </label>
-          <label>
-            Telefone
-            <input name="telefone" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required />
-          </label>
-          <label>
-            <span class="field-label">Assunto ou mensagem <span class="field-optional">(opcional)</span></span>
-            <textarea name="mensagem" placeholder="Conte brevemente como podemos ajudar"></textarea>
-          </label>
-          <button type="submit" data-cta="form-submit" data-conversion="contact-form">Quero meu diagnóstico</button>
-          <p>Sem compromisso • resposta pelo WhatsApp</p>
-        </form>
+        <div class="contact__form">
+          <CtaButton href={WHATSAPP_HREF} label="Solicitar diagnóstico" dataCta="home-contact" dataConversion="whatsapp" />
+          <p>Análise inicial pelo WhatsApp, sem compromisso.</p>
+        </div>
       </section>
 
       <section class="section faq" aria-labelledby="faq-title">

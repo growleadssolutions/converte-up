@@ -4,21 +4,22 @@ import CtaButton from "./CtaButton.astro";
 import macbookImage from "../assets/images/hero/macbook.webp";
 import { WHATSAPP_HREF } from "../config/site.js";
 
-const channels = ["SEO", "Google Ads", "Sites", "Sistemas"];
+const channels = ["Sites", "SEO local", "Google Ads"];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
     <p class="eyebrow">ConverteUp</p>
-    <h1 id="hero-title">Canais previsíveis para empresas locais venderem mais.</h1>
-    <h2 class="hero__lead">
-      Não criamos apenas sites. Construímos estruturas preparadas para transformar buscas no Google
-      em contatos, orçamentos e novos clientes.
-    </h2>
+    <h1 id="hero-title">Apareça no Google quando alguém procurar seu serviço.</h1>
+    <p class="hero__lead">
+      Ajudamos empresas locais a conquistar mais pedidos de orçamento com sites, SEO local e Google Ads.
+      Criamos páginas que explicam seus serviços e facilitam o contato pelo WhatsApp.
+    </p>
 
     <div class="hero__actions" aria-label="Ações principais">
-      <CtaButton href={WHATSAPP_HREF} label="Quero atrair mais clientes" />
+      <CtaButton href={WHATSAPP_HREF} label="Solicitar diagnóstico" />
     </div>
+    <p>Conte um pouco sobre sua empresa. A gente avalia como ela aparece no Google e indica o que vale melhorar primeiro.</p>
 
     <ul class="hero__channels" aria-label="Serviços principais">
       {channels.map((channel) => <li>{channel}</li>)}

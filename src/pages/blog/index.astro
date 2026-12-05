@@ -4,9 +4,9 @@ import BlogCategoryNav from "../../components/BlogCategoryNav.astro";
 import BlogFrame from "../../components/BlogFrame.astro";
 import SeoHead from "../../components/SeoHead.astro";
 import { absoluteUrl, organizationSchema } from "../../config/site.js";
-import { BLOG_CATEGORIES, formatBlogDate, getBlogCategoryPath, getBlogPostPath } from "../../lib/blog";
+import { BLOG_CATEGORIES, formatBlogDate, getBlogCategoryPath, getBlogPostPath, isBlogPostVisible } from "../../lib/blog";
 
-const posts = (await getCollection("blog", ({ data }) => data.draft !== true)).sort(
+const posts = (await getCollection("blog", isBlogPostVisible)).sort(
   (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
 );
 
@@ -84,6 +84,7 @@ const blogSchema = {
                     </a>
                   )}
                   <div class="blog-card__body">
+                    {post.data.draft && <p class="eyebrow">Rascunho · prévia local</p>}
                     <p class="blog-card__meta">
                       <a href={getBlogCategoryPath(post.data.category)}>{post.data.category}</a>
                       <time datetime={post.data.publishDate.toISOString()}>{formatBlogDate(post.data.publishDate)}</time>
