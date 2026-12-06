@@ -1,217 +1,163 @@
----
+﻿---
 import { Image } from "astro:assets";
 import CtaButton from "./CtaButton.astro";
-import macbookImage from "../assets/images/hero/macbook.webp";
+import reecellImage from "../../public/images/cases/reecell-site-novo.png";
+import reecellMobile from "../assets/images/hero/reecell-mobile.png";
 import { WHATSAPP_HREF } from "../config/site.js";
-
-const channels = ["Sites", "SEO local", "Google Ads"];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
-    <p class="eyebrow">ConverteUp</p>
     <h1 id="hero-title">Apareça no Google quando alguém procurar seu serviço.</h1>
     <p class="hero__lead">
-      Ajudamos empresas locais a conquistar mais pedidos de orçamento com sites, SEO local e Google Ads.
-      Criamos páginas que explicam seus serviços e facilitam o contato pelo WhatsApp.
+      Sites, SEO local e Google Ads para conectar quem busca seu serviço ao seu WhatsApp.
     </p>
-
     <div class="hero__actions" aria-label="Ações principais">
-      <CtaButton href={WHATSAPP_HREF} label="Solicitar diagnóstico" />
+      <CtaButton href={WHATSAPP_HREF} label="Pedir diagnóstico pelo WhatsApp" />
+      <a class="hero__case-link" href="#confianca">Ver case Reecell <span aria-hidden="true">↗</span></a>
     </div>
-    <p>Conte um pouco sobre sua empresa. A gente avalia como ela aparece no Google e indica o que vale melhorar primeiro.</p>
-
-    <ul class="hero__channels" aria-label="Serviços principais">
-      {channels.map((channel) => <li>{channel}</li>)}
-    </ul>
   </div>
 
-  <figure class="hero__media" aria-label="Visual do método de aquisição ConverteUp">
-    <Image
-      src={macbookImage}
-      width={760}
-      format="webp"
-      quality={82}
-      priority
-      alt="MacBook exibindo o método de aquisição da ConverteUp"
-    />
+  <figure class="hero__media">
+    <div class="hero__stage">
+      <div class="hero__browser">
+        <div class="hero__browser-bar" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <Image
+          src={reecellImage}
+          width={1280}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1220px) 590px, (min-width: 900px) 49vw, (min-width: 768px) 650px, 85vw"
+          format="webp"
+          quality={85}
+          priority
+          alt="Site da Reecell no desktop, com a oferta de assistência técnica em Bombinhas e celulares com telas quebradas."
+        />
+      </div>
+      <div class="hero__mobile">
+        <Image
+          src={reecellMobile}
+          width={375}
+          format="webp"
+          quality={85}
+          priority
+          alt="Versão mobile real da Reecell, com serviços de assistência técnica em Bombinhas e botão Pedir orçamento no WhatsApp."
+        />
+      </div>
+    </div>
+    <figcaption>Reecell · Assistência técnica em Bombinhas</figcaption>
   </figure>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    box-sizing: border-box;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-7);
-    align-items: center;
-    min-height: calc(100svh - 98px);
-    padding-block: var(--space-7) var(--space-9);
-  }
-
-  .hero *,
-  .hero *::before,
-  .hero *::after {
-    box-sizing: border-box;
-  }
-
-  .hero::before {
-    content: "";
-    position: absolute;
-    top: 12%;
-    right: -14%;
-    z-index: -1;
-    width: min(44vw, 520px);
-    aspect-ratio: 1;
-    background: rgba(250, 248, 234, 0.72);
-    transform: rotate(-5deg);
-  }
-
-  .hero__copy {
-    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
-    min-width: 0;
+    align-items: center;
+    padding-block: var(--space-5) var(--space-7);
   }
 
+  .hero__copy { display: grid; gap: var(--space-5); min-width: 0; }
   .hero h1 {
-    max-width: 17ch;
-    overflow-wrap: break-word;
-    line-height: 0.98;
+    max-width: 20ch;
+    font-size: 2rem;
+    line-height: 1.08;
+    text-wrap: balance;
   }
-
   .hero__lead {
-    max-width: min(62ch, 100%);
+    max-width: 42ch;
     color: var(--ink-soft);
-    font-family: "Inter", "Segoe UI", sans-serif;
-    font-size: 1.08rem;
+    font-size: 1.0625rem;
     font-weight: 500;
-    line-height: 1.58;
-    overflow-wrap: break-word;
+    line-height: 1.6;
   }
-
-  .hero__actions {
-    display: grid;
-    gap: var(--space-4);
-    align-items: center;
-  }
-
-  .hero__channels {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-    align-items: center;
-    margin: var(--space-1) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .hero__channels li {
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+  .hero__actions :global(.cta-button) { width: 100%; box-shadow: 2px 2px 0 var(--ink); }
+  .hero__actions :global(.cta-button:hover) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .hero__case-link {
     display: inline-flex;
     align-items: center;
-    color: var(--ink-muted);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 0;
-    text-transform: uppercase;
+    gap: var(--space-3);
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
   }
-
-  .hero__channels li + li::before {
-    content: "/";
-    margin-inline: var(--space-3);
-    color: var(--moss);
-    font-weight: 800;
+  .hero__case-link:hover { text-decoration-thickness: 2px; }
+  .hero__actions :global(.cta-button:focus-visible), .hero__case-link:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
   }
-
-  .hero__media {
-    position: relative;
-    min-width: 0;
-    margin: 0;
-    isolation: isolate;
-  }
-
-  .hero__media::before {
+  .hero__media { min-width: 0; margin: 0; }
+  .hero__stage { position: relative; isolation: isolate; aspect-ratio: 1 / 1.18; }
+  .hero__stage::before {
     content: "";
     position: absolute;
-    inset: 13% 8% 3%;
     z-index: -1;
-    background: rgba(24, 49, 83, 0.16);
-    filter: blur(30px);
-    transform: translateY(18px);
+    inset: 8% 3% 5% 6%;
+    border-radius: 50% 50% 12% 50%;
+    background: color-mix(in srgb, var(--sage) 23%, var(--paper));
   }
-
-  .hero__media img {
-    display: block;
-    width: min(120%, 744px);
-    height: auto;
-    margin-inline: auto;
+  .hero__browser {
+    position: absolute;
+    top: 10%;
+    left: 0;
+    width: 94%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--paper-strong);
+    box-shadow: var(--shadow);
   }
-
-  @media (max-width: 767px) {
-    .hero {
-      overflow: hidden;
-      padding-top: var(--space-5);
-    }
-
-    .hero::before {
-      top: auto;
-      right: -120px;
-      bottom: 18%;
-      width: 300px;
-    }
-
-    .hero h1 {
-      max-width: 13.8ch;
-      font-size: 2rem;
-    }
-
-    .hero__actions :global(.cta-button) {
-      width: calc(100% - 8px);
-    }
-
-    .hero__channels {
-      row-gap: var(--space-2);
-    }
-
-    .hero__channels li {
-      font-size: 0.74rem;
-    }
-
-    .hero__media {
-      width: calc(100% + 24px);
-      margin-left: -12px;
-    }
-
-    .hero__media::before {
-      inset: 18% 12% 7%;
-      filter: blur(22px);
-    }
+  .hero__browser-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 28px;
+    padding-inline: var(--space-3);
+    border-bottom: 1px solid var(--line);
   }
-
+  .hero__browser-bar span { width: 6px; height: 6px; border: 1px solid var(--ink-muted); border-radius: 50%; }
+  .hero__media img { display: block; width: 100%; height: auto; }
+  .hero__mobile {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 39%;
+    overflow: hidden;
+    border: 4px solid var(--ink);
+    border-radius: 18px;
+    background: var(--ink);
+    box-shadow: 0 12px 28px rgba(24, 49, 83, 0.2);
+  }
+  .hero__media figcaption {
+    margin-top: var(--space-5);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  @media (min-width: 768px) {
+    .hero { gap: var(--space-6); padding-block: var(--space-6) var(--space-8); }
+    .hero h1 { font-size: 3rem; }
+    .hero__actions :global(.cta-button) { width: auto; }
+    .hero__stage { aspect-ratio: 1.45; }
+    .hero__browser { top: 12%; }
+    .hero__mobile { width: 24%; }
+  }
   @media (min-width: 900px) {
     .hero {
-      grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
-      gap: var(--space-9);
-      padding-block: var(--space-7) var(--space-10);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-6);
+      min-height: min(720px, calc(100svh - 98px));
     }
-
-    .hero h1 {
-      font-size: 4.08rem;
-    }
-
-    .hero__lead {
-      font-size: 1.2rem;
-    }
-
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .hero__media img {
-      width: min(57.6vw, 828px);
-      margin-right: -3vw;
-    }
+    .hero h1 { max-width: none; font-size: 3.5rem; }
+    .hero__lead { font-size: 1.125rem; }
+    .hero__stage { aspect-ratio: 1.22; }
+    .hero__browser { top: 14%; }
+    .hero__mobile { width: 28%; }
   }
 </style>

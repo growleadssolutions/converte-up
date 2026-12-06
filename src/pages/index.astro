@@ -118,12 +118,13 @@ const pageDescription =
 
       <section class="section case-study" id="confianca" aria-labelledby="case-title">
         <div class="case-study__intro">
-          <p class="eyebrow">Case Reecell</p>
-          <h2 id="case-title">Reecell: assistência técnica em Bombinhas.</h2>
+          <h2 id="case-title">Reecell em Bombinhas</h2>
+          <p>De vitrine de acessórios a um site focado em pedidos de orçamento para assistência técnica.</p>
         </div>
 
         <div class="case-story">
           <article class="case-frame case-frame--old">
+            <h3>Site anterior</h3>
             <div class="case-browser">
               <img class="case-screenshot" src="/images/cases/reecell-site-antigo.png"
                 alt="Site antigo da ReeCell, com vitrine de produtos e acessórios." width="1400" height="876" loading="lazy" decoding="async" />
@@ -131,14 +132,8 @@ const pageDescription =
             <p><strong>Situação.</strong> A assistência técnica em Bombinhas tinha um site que funcionava como vitrine, dependia de indicações e tinha pouca presença nas buscas locais.</p>
           </article>
 
-          <div class="case-flow" aria-label="Linha de transformação do projeto">
-            <span>Site</span>
-            <span>SEO</span>
-            <span>Google Business</span>
-            <span>Ads</span>
-          </div>
-
           <article class="case-frame case-frame--new">
+            <h3>Site novo</h3>
             <div class="case-browser">
               <img class="case-screenshot" src="/images/cases/reecell-site-novo.png"
                 alt="Site novo da ReeCell, com destaque para assistência técnica de celulares em Bombinhas." width="1867" height="940" loading="lazy" decoding="async" />
@@ -146,7 +141,10 @@ const pageDescription =
             <p><strong>Trabalho realizado.</strong> Reestruturamos o site, criamos páginas por serviço, melhoramos o Google Business, publicamos conteúdo e conectamos o trabalho orgânico às campanhas.</p>
           </article>
 
-          <p class="case-disclaimer"><strong>Resultado observado.</strong> O site passou a receber mais de 100 visitantes por mês e ganhou posições para pesquisas locais importantes.</p>
+          <div class="case-disclaimer">
+            <p><strong>Resultado observado.</strong> O site passou a receber mais de 100 visitantes por mês e ganhou posições para pesquisas locais importantes.</p>
+            <p class="case-source">Fonte: <a href="/blog/seo/case-reecell-bombinhas-google/">relato do projeto Reecell</a>. Período de medição não informado no relato.</p>
+          </div>
 
           <a class="case-study__link" href={WHATSAPP_HREF}>Conversar sobre um projeto parecido</a>
         </div>
@@ -296,6 +294,8 @@ const pageDescription =
     --coral: #679436;
     --sage: #5c946e;
     --olive: #679436;
+    --button-green: #50782a;
+    --button-green-hover: #416322;
     --line: rgba(24, 49, 83, 0.15);
     --shadow: 0 18px 50px rgba(24, 49, 83, 0.11);
     --radius-button: 8px;
@@ -488,6 +488,24 @@ const pageDescription =
     background: var(--paper-strong);
     box-shadow: none;
     color: var(--ink);
+  }
+
+  .cta-button--primary,
+  button,
+  .case-study__link {
+    background: var(--button-green);
+  }
+
+  .cta-button--primary:hover,
+  button:hover,
+  .case-study__link:hover {
+    background: var(--button-green-hover);
+  }
+
+  .cta-button:focus-visible,
+  .case-study__link:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
   }
 
   .site-header .cta-button {
@@ -906,50 +924,67 @@ const pageDescription =
     display: grid;
     gap: var(--space-3);
     max-width: 880px;
-    margin-inline: auto;
-    text-align: center;
+    text-align: left;
   }
 
   .case-study__intro h2 {
-    max-width: 16ch;
-    margin-inline: auto;
+    max-width: none;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
   }
+
+  .case-study { scroll-margin-top: var(--space-5); }
+  .case-study__intro > p { max-width: 65ch; color: var(--ink-soft); }
 
   .case-screenshot {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: top;
   }
 
   .case-story {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .case-story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-disclaimer, .case-study__link { grid-column: 1 / -1; }
   }
 
   .case-frame {
     display: grid;
-    gap: var(--space-5);
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: var(--space-4);
+    min-width: 0;
   }
+
+  .case-frame h3 { font-size: 1.125rem; line-height: 1.4; }
 
   .case-frame > p {
     max-width: 760px;
-    margin-inline: auto;
     color: var(--ink-soft);
-    font-size: 1.12rem;
-    text-align: center;
+    font-size: 1rem;
+    text-align: left;
   }
 
   .case-browser {
     display: grid;
+    aspect-ratio: 1400 / 876;
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: var(--radius-card);
     background: var(--paper-strong);
-    box-shadow: 10px 10px 0 var(--blue);
+    box-shadow: var(--shadow);
   }
 
   .case-frame--old .case-browser {
-    box-shadow: 10px 10px 0 rgba(24, 49, 83, 0.18);
+    box-shadow: var(--shadow);
   }
 
   .case-browser__bar {
@@ -1138,22 +1173,24 @@ const pageDescription =
   }
 
   .case-disclaimer {
-    max-width: 780px;
-    margin-inline: auto;
-    color: var(--ink-muted);
-    font-size: 0.92rem;
-    text-align: center;
+    max-width: 80ch;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    text-align: left;
   }
 
+  .case-source { margin-top: var(--space-2); font-size: 0.875rem; }
+  .case-source a { text-underline-offset: 3px; }
+
   .case-study__link {
-    justify-self: center;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 48px;
     border: 1px solid var(--ink);
     border-radius: var(--radius-button);
-    background: var(--olive);
+    background: var(--button-green);
     box-shadow: 6px 6px 0 var(--ink);
     color: #ffffff;
     font-weight: 800;
